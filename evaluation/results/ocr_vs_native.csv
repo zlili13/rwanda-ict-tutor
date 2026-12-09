@@ -1,0 +1,7 @@
+category,printed_page,psm,cer,wer,word_recall,number_recall,seconds
+number_conversion,90,6,0.19,0.378,0.822,0.364,2.3
+number_conversion,97,6,0.054,0.246,0.754,0.29,2.1
+truth_table,117,6,0.028,0.068,0.939,0.158,2.4
+truth_table,118,6,0.012,0.034,0.975,0.5,2.8
+cpp_code,185,6,0.009,0.027,0.975,0.0,3.4
+cpp_code,195,6,0.279,0.33,0.887,1.0,2.5

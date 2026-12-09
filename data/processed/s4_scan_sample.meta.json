@@ -1,0 +1,56 @@
+[
+  {
+    "sample_page": 1,
+    "category": "number_conversion",
+    "printed_page": 90,
+    "pdf_page": 101,
+    "source_file": "Computer_Science_S4_SB.pdf",
+    "dpi": 250,
+    "synthetic": true
+  },
+  {
+    "sample_page": 2,
+    "category": "number_conversion",
+    "printed_page": 97,
+    "pdf_page": 108,
+    "source_file": "Computer_Science_S4_SB.pdf",
+    "dpi": 250,
+    "synthetic": true
+  },
+  {
+    "sample_page": 3,
+    "category": "truth_table",
+    "printed_page": 117,
+    "pdf_page": 128,
+    "source_file": "Computer_Science_S4_SB.pdf",
+    "dpi": 250,
+    "synthetic": true
+  },
+  {
+    "sample_page": 4,
+    "category": "truth_table",
+    "printed_page": 118,
+    "pdf_page": 129,
+    "source_file": "Computer_Science_S4_SB.pdf",
+    "dpi": 250,
+    "synthetic": true
+  },
+  {
+    "sample_page": 5,
+    "category": "cpp_code",
+    "printed_page": 185,
+    "pdf_page": 196,
+    "source_file": "Computer_Science_S4_SB.pdf",
+    "dpi": 250,
+    "synthetic": true
+  },
+  {
+    "sample_page": 6,
+    "category": "cpp_code",
+    "printed_page": 195,
+    "pdf_page": 206,
+    "source_file": "Computer_Science_S4_SB.pdf",
+    "dpi": 250,
+    "synthetic": true
+  }
+]
