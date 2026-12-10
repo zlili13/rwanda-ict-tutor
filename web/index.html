@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuteur ICT Rwanda</title>
+<meta name="theme-color" content="#0b3d6b">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ink:#14202b;--muted:#5a6b7a;--bg:#f3f7fa;--card:#fff;--line:#d5e0e8;--blue:#0b3d6b;--sun:#f5b800;--green:#1f7a4d;--red:#a32d2d}
+@media(prefers-color-scheme:dark){:root{--ink:#e8eff5;--muted:#9fb1c0;--bg:#0f1b26;--card:#172735;--line:#2a3f50;--blue:#7fb8e8;--sun:#f5b800;--green:#6fcf9b;--red:#ff8d8d}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:14px 16px;border-bottom:4px solid var(--sun);background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.15rem;margin:0;flex:1;min-width:180px;color:var(--blue)}
+header small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+select,button,textarea{font:inherit;color:inherit}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+main{max-width:760px;margin:0 auto;padding:16px}
+#log{display:flex;flex-direction:column;gap:12px;min-height:40vh}
+.msg{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%}
+.msg.user{align-self:flex-end;background:var(--blue);color:#fff;border-color:var(--blue)}
+@media(prefers-color-scheme:dark){.msg.user{color:#0f1b26}}
+.msg.refuse{border-left:5px solid var(--red)}
+.msg.error{border-left:5px solid var(--red);color:var(--red)}
+.src{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--muted)}
+.src b{color:var(--green)}
+.empty{color:var(--muted);padding:24px 4px}
+form{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap}
+textarea{flex:1 1 100%;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);resize:vertical}
+button{padding:10px 16px;border:0;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#0f1b26}}
+button.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Tuteur ICT <small id="sub"></small></h1>
+  <label><span id="langLabel"></span>
+    <select id="lang"><option value="en">English</option><option value="rw">Kinyarwanda</option></select>
+  </label>
+</header>
+<main>
+  <div id="log" aria-live="polite"><p class="empty" id="empty"></p></div>
+  <form id="f">
+    <textarea id="q" required></textarea>
+    <button id="send" type="submit"></button>
+    <button id="more" type="button" class="alt" disabled></button>
+    <button id="reset" type="button" class="alt"></button>
+  </form>
+</main>
+<script>
+const T={
+ en:{sub:"Ask about your ICT or Computer Science textbook",lang:"Language",ph:"Type your question…",send:"Ask",more:"Another hint",reset:"New topic",
+     empty:"Ask a question from your textbook. The tutor gives hints first and cites the page.",wait:"Thinking…",
+     src:"Source",err:"The tutor could not answer. Check your connection and try again."},
+ rw:{sub:"Baza ibibazo ku gitabo cyawe cya ICT cyangwa Computer Science",lang:"Ururimi",ph:"Andika ikibazo cyawe…",send:"Baza",more:"Ikindi gisobanuro",reset:"Ingingo nshya",
+     empty:"Baza ikibazo gikomoka ku gitabo cyawe. Umwarimu wa AI aguha ibimenyetso mbere, akagaragaza urupapuro.",wait:"Ndatekereza…",
+     src:"Isoko",err:"Ntibyashobotse gusubiza. Ongera ugerageze."}
+};
+let history=[],hint=1,busy=false;
+const $=id=>document.getElementById(id);
+function ui(){const t=T[$("lang").value];$("sub").textContent=t.sub;$("langLabel").textContent=t.lang+" ";$("q").placeholder=t.ph;
+ $("send").textContent=t.send;$("more").textContent=t.more;$("reset").textContent=t.reset;const e=$("empty");if(e)e.textContent=t.empty;
+ document.documentElement.lang=$("lang").value}
+function add(cls,text,sources){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;
+ if(sources&&sources.length){const s=document.createElement("div");s.className="src";
+  const seen=new Set();sources.filter(x=>{const k=typeof x==="string"?x:x.citation;if(seen.has(k))return false;seen.add(k);return true}).slice(0,3).forEach(x=>{const p=document.createElement("div");const b=document.createElement("b");b.textContent=T[$("lang").value].src+": ";
+   p.append(b,document.createTextNode(typeof x==="string"?x:(x.citation||JSON.stringify(x))));s.append(p)});d.append(s)}
+ const e=$("empty");if(e)e.remove();$("log").append(d);d.scrollIntoView({block:"end"});return d}
+async function ask(question){
+ if(busy||!question.trim())return;busy=true;$("send").disabled=true;$("more").disabled=true;
+ const t=T[$("lang").value];add("user",question);const w=add("",t.wait);
+ try{
+  const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({question,lang:$("lang").value,history,hint_level:hint})});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json();w.remove();
+  add(d.answerable===false?"refuse":"",d.answer,d.answerable===false?null:d.sources);
+  history.push({role:"user",content:question},{role:"assistant",content:d.answer});
+  hint=d.answerable===false?1:Math.min((d.hint_level||hint)+1,4);
+  $("more").disabled=d.answerable===false;
+ }catch(e){w.remove();add("error",t.err)}
+ busy=false;$("send").disabled=false;
+}
+$("f").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value;$("q").value="";hint=1;ask(q)});
+$("more").addEventListener("click",()=>ask(T[$("lang").value]===T.rw?"Ikindi gisobanuro":"Give me another hint"));
+$("reset").addEventListener("click",()=>{history=[];hint=1;$("log").innerHTML='<p class="empty" id="empty"></p>';$("more").disabled=true;ui()});
+$("lang").addEventListener("change",ui);ui();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

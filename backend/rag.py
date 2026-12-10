@@ -48,10 +48,30 @@ def stem(w: str) -> str:
     return w
 
 
+# Mots vides qui deviennent des termes techniques selon le contexte : "if statement", "for loop",
+# "do while", "AND gate", "logical OR". Ailleurs ("used for", "this or that") ils restent ignores.
+GATE_WORDS = {"gate", "gates", "operator", "operators", "operation", "logic", "function", "expression"}
+LOGIC_PREV = {"logical", "boolean", "bitwise"}
+
+
+def _keep_stop_word(w: str, toks: list, i: int) -> bool:
+    nxt = toks[i + 1] if i + 1 < len(toks) else ""
+    prev = toks[i - 1] if i > 0 else ""
+    if w == "if":
+        return True
+    if w == "for":
+        return nxt in ("loop", "loops", "statement")
+    if w == "do":
+        return nxt == "while"
+    if w in ("and", "or", "not"):
+        return nxt in GATE_WORDS or prev in LOGIC_PREV
+    return False
+
+
 def tokenize(text: str, drop_stop: bool = True) -> list:
     toks = TOKEN_RE.findall(text.lower())
     if drop_stop:
-        toks = [t for t in toks if t not in STOP]
+        toks = [t for i, t in enumerate(toks) if t not in STOP or _keep_stop_word(t, toks, i)]
     return [stem(t) for t in toks]
 
 
