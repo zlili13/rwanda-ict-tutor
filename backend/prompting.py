@@ -1,4 +1,4 @@
-"""Construction du prompt pédagogique : langue, niveau d'indice, mode évaluation, passages sourcés."""
+﻿"""Construction du prompt pédagogique : langue, niveau d'indice, mode évaluation, passages sourcés."""
 import re
 from pathlib import Path
 
@@ -23,12 +23,18 @@ ASSESSMENT_RULE = ("\nThis is a graded activity (homework or test). NEVER give t
 
 LANGUAGE_RULES = {
     "en": "Answer in clear, simple English.",
-    "rw": ("Write your explanation in simple Kinyarwanda. Keep technical terms in English (for example 'binary', 'algorithm') "
-           "and explain each one in Kinyarwanda the first time you use it. Keep code, numbers and citations unchanged. "
+    "rw": ("Write every sentence of your explanation in simple Kinyarwanda. Do not copy or paste English sentences from the "
+           "passages. Keep technical terms in English (and only the terms), exactly as the textbook writes them "
+           "(for example 'binary', 'algorithm', 'truth table'). After using a term, explain what it means in a separate "
+           "simple Kinyarwanda sentence. Never put a Kinyarwanda translation of a technical term in brackets, and never coin "
+           "a Kinyarwanda word for one. Keep code, numbers and citations unchanged. "
            "If you are not sure of a Kinyarwanda word, keep the English word and explain it with an example instead of inventing a word."),
-    "en_rw": ("The passages are in English. First give the key idea in one or two short English sentences, then explain it in simple "
-              "Kinyarwanda, keeping technical terms in English and explaining each one the first time. Keep code, numbers and "
-              "citations unchanged. If you are not sure of a Kinyarwanda word, keep the English word and explain it with an example."),
+    "en_rw": ("The passages are in English. First give the key idea in one or two short English sentences, then explain it in "
+              "simple Kinyarwanda. In the Kinyarwanda part, write full sentences in Kinyarwanda and do not copy English sentences. "
+              "Keep technical terms in English (and only the terms), exactly as the textbook writes them. Explain what a term means in a separate "
+              "simple sentence. Never put a Kinyarwanda translation of a technical term in brackets, and never coin a "
+              "Kinyarwanda word for one. Keep code, numbers and citations unchanged. "
+              "If you are not sure of a Kinyarwanda word, keep the English word and explain it with an example."),
 }
 
 
@@ -71,3 +77,4 @@ def build_messages(question, history=None, max_history=6):
     valid = [m for m in (history or []) if m.get("role") in ("user", "assistant")]  # filtrer AVANT de couper
     msgs = [{"role": m["role"], "content": sanitize_question(m["content"], 2000)} for m in valid[-max_history:]]
     return msgs + [{"role": "user", "content": sanitize_question(question)}]
+

@@ -1,0 +1,161 @@
+﻿id,unit,type,question,answerable,unit_in_sources,top_source_unit,keyword_recall,cited_pages,unverified_pages,latency_s,llm_calls,provider,error,answer
+q01,1,comparison,What is the difference between hardware and software?,True,True,1,0.0,,,7.32,1,gemini,,"I can't find the answer to this in your textbook. Please ask your teacher, or try a question about a topic from the course."
+q02,1,definition,What are input devices and output devices? Give examples.,True,False,15,1.0,18 279,,6.98,1,gemini,,"Input and output devices are external devices connected to the system unit, and they are collectively referred to as peripheral devices (Unit 2, p. 18). Input devices are used by the computer to receive input from the user, while output devices are used to give output to the user (Unit 15, p. 279). 
+
+For example, common input devices include the keyboard and mouse, and common output devices include the display (monitor), sound output devices, printers, and scanners (Unit 1, p. 279; Unit 2, p. 18). 
+
+Can you name one input device and one output device that you use in your school computer lab?"
+q03,1,definition,What is the function of the memory of a computer?,True,False,9,1.0,32 33,,6.32,1,gemini,,"Computer memory is used to store data and instructions (Unit 2, p. 33). Main memory, also called primary storage, is directly accessible by the processor to hold information (Unit 2, p. 32). Different types of memory have specific roles, such as Read Only Memory (ROM), which stores programmed instructions and data permanently or semi-permanently (Unit 2, p. 33). 
+
+Can you tell me if ROM is used for permanent storage or temporary storage?"
+q04,2,definition,What does the CPU do?,True,True,2,1.0,29 30,,8.04,1,gemini,,"The Central Processing Unit (CPU), also known as the processor, is the most important component of the computer and acts as the ""brain"" of the computer because all processing activities are carried out inside it (Unit 2, p. 29). 
+
+The CPU is made up of three distinct components: the Arithmetic Logic Unit (ALU) which performs all arithmetic and logical operations, the Control Unit which interprets instructions and controls the speed of execution using a clock, and registers which are special memories for holding instructions and data (Unit 2, p. 30). 
+
+Can you name one of the three components inside the CPU?"
+q05,2,comparison,What is the difference between RAM and ROM?,True,True,2,1.0,4 32 33,4,1.39,1,gemini,,"RAM is a temporary and volatile memory that holds data for currently running applications, while ROM is a non-volatile memory that stores permanent or semi-permanent instructions from the manufacturer (Unit 2, p. 32, 33, 4). 
+
+To explain step by step:
+- RAM (Random Access Memory) allows data to be both read and written, but its contents disappear when the computer is switched off (Unit 2, p. 4).
+- ROM (Read Only Memory) usually only lets you read its content, and its contents are not lost when the computer is powered off (Unit 2, p. 33).
+
+Can you tell me what happens to the data inside RAM when you turn off the computer?"
+q06,2,definition,What is assembly language?,True,False,9,1.0,174,,1.48,1,gemini,,"Assembly language is a second generation programming language that allows programmers to write programs using symbolic codes known as mnemonics (Unit 9, p. 174). Mnemonics are abbreviations of keywords used to make programming easier and faster (Unit 9, p. 174). 
+
+Unlike machine languages, assembly language code must be translated into machine code using a language processor called an assembler (Unit 9, p. 174). However, assembly languages are machine dependent and not portable (Unit 9, p. 174).
+
+What is the special program called that converts assembly code into machine code?"
+q07,3,procedure,What safety rules should I follow when using a computer lab?,True,True,3,1.0,54 56 61,,6.88,1,gemini,,"To protect computers, the environment, and users from harm, organizations put in place general safety guidelines and precautions (Unit 3, p. 54). For example, you should avoid eating or drinking in the computer lab (Unit 3, p. 61) and avoid overcrowding (Unit 3, p. 61). Schools also need to enforce fire safety guidelines, such as knowing where, how, and when to use smoke detectors and fire extinguishers (Unit 3, p. 56). 
+
+These rules help prevent physical damage, fire outbreaks, and common health problems in our school computer lab (Unit 3, p. 54). 
+
+Why do you think eating or drinking is not allowed near the computers?"
+q08,3,concept,Why is it important to protect personal data when using computers?,True,True,3,0.0,,,6.76,1,gemini,,"I can't find the answer to this in your textbook. Please ask your teacher, or try a question about a topic from the course."
+q09,3,definition,What is copyright and why does it matter for software?,True,True,4,1.0,60 66,,1.33,1,gemini,,"Copyright protects software authors and publishers, and software piracy is a form of theft on intellectual property on copyrighted software products without proper authorization (Unit 3, p. 60). It matters because unauthorised copying of software can deprive software developers of a fair return from products of their intellectual work (Unit 4, p. 66). 
+
+Copyright law and intellectual property rights protect software just like patent law protects inventors (Unit 4, p. 66). When people copy software without authorization, it is illegal and can cause the community to lose integrity and incur legal liability (Unit 4, p. 66).
+
+Can you name one reason why software piracy is considered illegal according to your textbook?"
+q10,4,comparison,What is the difference between system software and application software?,True,True,4,1.0,62 63,,8.01,1,gemini,,"System software is designed to manage hardware resources, while application software is designed to help the user accomplish specific tasks (Unit 4, p. 62). 
+
+To understand this better, system software performs fundamental operations like booting the computer and managing hardware resources, whereas application programs are the specific tasks you run on the computer (Unit 4, p. 63). 
+
+Can you name one example of an operating system, which is a type of system software?"
+q11,4,procedure,What steps are followed to install a program on a computer?,True,True,2,0.0,,,6.84,1,gemini,,"I can't find the answer to this in your textbook. Please ask your teacher, or try a question about a topic from the course."
+q12,4,definition,What is an operating system?,True,False,15,1.0,279,,7.17,1,gemini,,"An operating system is a resource manager that efficiently and effectively manages the resources of a computing machine (Unit 15, p. 279). It acts as a bridge between the computer hardware and the user.
+
+To check your understanding: what is one way the operating system acts as a resource manager according to your textbook?"
+q13,5,calculation,How do I convert a decimal number to binary?,True,True,5,1.0,90,,1.23,1,gemini,,"To convert a decimal number to binary, there are two possible methods: the division-remainder method and the positional-value method (Unit 5, p. 90). 
+
+Let us look at the division-remainder method. You take your decimal number and repeatedly divide it by the base 2, keeping track of the remainders until the quotient is zero. 
+
+Would you like to try converting a small decimal number like 10 using this method, or shall we look at the positional-value method?"
+q14,5,calculation,How do I convert a binary number to decimal?,True,True,5,1.0,94,,6.94,1,gemini,,"To convert a binary number to decimal, you use the positional-value method. 
+
+Let us look at how it works step by step in your textbook (Unit 5, p. 94). Each position in a binary number represents a power of 2, starting with 2 to the power of 0 on the far right. You multiply each binary digit by its corresponding positional value and then add all the results together to get the decimal equivalent.
+
+Would you like to try converting the binary number 0101 to decimal using this method?"
+q15,5,definition,What is the hexadecimal number system and why is it used?,True,True,5,1.0,89,,1.5,1,gemini,,"Hexadecimal is a base 16 number system consisting of 16 digits that range from 0 to 9, and A to F (Unit 5, p. 89). The letters A to F represent numbers 10 to 15 (Unit 5, p. 89). 
+
+Let's break this down:
+- It is a number system with a base of 16 (Unit 5, p. 89).
+- Its valid digits are 0 to 9 and the letters A, B, C, D, E, and F (Unit 5, p. 89). 
+- We indicate the base by using a subscript 16, for example 4F916 (Unit 5, p. 89).
+
+Can you tell me which letters are used in the hexadecimal number system to represent the numbers 10 to 15?"
+q16,6,definition,What is a truth table?,True,True,6,1.0,114,,7.24,1,gemini,,"A truth table is a mathematical table used in boolean algebra or propositional logic to compute the outcome of all possible combinations of input values (Unit 6, p. 114). 
+
+This means it helps us test an expression to see if it is valid for all legitimate input values, or to know the output of each individual gate given certain inputs so we can construct more complex logic circuits (Unit 6, p. 114). For example, if inputs A and B take values 0 and 1, the possible combinations are (0,0), (0,1), (1,0), and (1,1) (Unit 6, p. 114).
+
+Can you tell me what letters are commonly used to represent inputs in a truth table?"
+q17,6,concept,What does an AND gate do?,True,True,6,1.0,114,,1.28,1,gemini,,"An AND gate is a basic logic gate where the output Q = 1 if and only if A = 1 and B = 1; otherwise Q = 0 (Unit 6, p. 114). 
+
+This means both inputs must be true (1) for the output to be true (1). If any input is false (0), the output becomes false (0). Think of it like two switches in series on a school lighting circuit: both switches must be closed for the light to turn on.
+
+What will the output Q be if input A = 1 and input B = 0 for an AND gate?"
+q18,6,comparison,What is the difference between an OR gate and a NOT gate?,True,True,6,1.0,114,,4.7,1,gemini,,"An OR gate has two inputs, and its output Q = 1 if one of the inputs A or B = 1 (Unit 6, p. 114). A NOT gate has only one input, and it inverts the input, so if A = 1 then Q = 0 and vice versa (Unit 6, p. 114). 
+
+Let us look at them step by step:
+- The OR gate looks at two inputs, A and B, and gives an output of 1 if at least one of those inputs is 1 (Unit 6, p. 114).
+- The NOT gate takes only a single input and flips its value, turning a 1 into a 0 or a 0 into a 1 (Unit 6, p. 114).
+
+How many inputs does a NOT gate take compared to an OR gate?"
+q19,7,definition,What is an algorithm?,True,True,7,0.5,132,,1.19,1,gemini,,"An algorithm is a step-by-step procedure that specifies how to perform a task or solve a problem (Unit 7, p. 132). 
+
+In computer science, this concept was adapted from the name of the 9th-century Persian mathematician and astronomer Mohammed al-Khwarizmi (Unit 7, p. 132). A computer program is actually just an algorithm implemented using a programming language (Unit 7, p. 132). 
+
+Can you tell me what role algorithms play in supporting programmers, according to your textbook?"
+q20,7,definition,What is a flowchart and what are its main symbols?,True,True,7,1.0,136 137 387,,1.56,1,gemini,,"A flowchart is a diagrammatic or symbolic representation of a step-by-step solution to a given problem, which represents an algorithm graphically using a set of standard symbols (Unit 7, p. 136; Glossary, p. 387). It helps programmers visualize input, processing, and output operations (Unit 7, p. 136).
+
+The main standard symbols include:
+- Terminal: indicates the start or end of the program or algorithm (Unit 7, p. 136).
+- Input/output: used for the input or output of data (Unit 7, p. 136).
+- Process: used for any type of internal operation like data transformation or data movement (Unit 7, p. 136).
+- Decision: evaluates a condition and branches depending on whether it is true or false (Unit 7, p. 136).
+- Connector: connects sections of the flowchart so the diagram maintains a smooth, linear flow or indicates breaks across pages (Unit 7, pp. 136-137).
+- Flowlines: arrows that indicate the direction of the progression of the program (Unit 7, p. 136).
+
+Which symbol would you use in a flowchart to show that the computer is reading a radius value?"
+q21,7,definition,What is pseudocode?,True,True,7,1.0,135 136,,1.29,1,gemini,,"Pseudocode is a standard method of describing an algorithm without using any specific programming language (Unit 7, p. 135). 
+
+It uses English-like statements and resembles real program code, but it cannot be executed directly by a computer (Unit 1, p. 136; Unit 7, p. 135). Its main purpose is to help programmers plan the organisation and sequence of an algorithm without worrying about strict coding syntax (Unit 7, p. 135). 
+
+Can you tell me one keyword that is often borrowed from programming languages to use in pseudocode?"
+q22,8,concept,What is a loop in programming?,True,False,,1.0,228 388,,5.72,1,gemini,,"In programming, looping refers to the repeated execution of a block of statements until a boolean condition returns false (Unit 12, p. 388). 
+
+This means instead of writing the same action many times in sequence, a loop allows the computer to repeat statements automatically to save time and memory space (Unit 12, p. 228). 
+
+Can you name one of the three types of looping control statements provided in C++?"
+q23,8,concept,What is an if statement used for?,True,True,12,0.0,,,5.34,1,gemini,,"I can't find the answer to this in your textbook. Please ask your teacher, or try a question about a topic from the course."
+q24,8,definition,What is a one-dimensional array?,True,True,14,1.0,166,,1.32,1,gemini,,"A one-dimensional array is a group of contiguous memory locations identified by the same name for storing data of the same type (Unit 8, p. 166). Think of it like a row of seats reserved in an entertainment hall (Unit 8, p. 166), where each seat holds one item of data. 
+
+Can you tell me what kind of data elements an array is allowed to hold?"
+q25,9,definition,What is a programming language?,True,True,9,1.0,172,,1.61,1,gemini,,"A programming language is a formal language that specifies syntax and semantics rules used in writing a computer program (Unit 9, p. 172). 
+
+This means it provides the specific rules and structure a programmer must follow to write instructions that a computer can use. Some examples of programming languages include BASIC, C, C++, Java, Pascal, FORTRAN, and COBOL (Unit 9, p. 172).
+
+Can you name two examples of programming languages from this list?"
+q26,9,comparison,What is the difference between a compiler and an interpreter?,True,True,9,1.0,172,,1.31,1,gemini,,"A compiler translates the entire source code at once before execution, while an interpreter translates source code one statement at a time (Unit 9, p. 172). 
+
+Let us break this down:
+- A compiler translates the whole program at once, saves the object code on the disk, and runs faster (Unit 9, p. 172).
+- An interpreter translates the program each time it is run, making it slower, but it takes less memory compared to a compiled program (Unit 9, p. 172).
+
+Can you tell me which one translates the program every single time it is run?"
+q27,9,definition,What is a variable?,True,False,7,1.0,138 190,,2.62,1,gemini,,"A variable is a name, also known as an identifier, that represents data values which can change (Unit 7, p. 138). In C++, a variable is also defined as a portion or location in memory set aside to store a certain value whose content is subject to change (Unit 10, p. 190). 
+
+This means it is a storage location in the computer's memory given a specific name so we can use and update its value while our program runs. 
+
+Can you tell me why a variable is given that name?"
+q28,10,concept,What is the structure of a basic C++ program?,True,True,10,1.0,184,,7.27,1,gemini,,"A C++ program must include directives and at least one function called main (Computer Science S4, p. 184). 
+
+The basic structure starts with include directives, followed by global variables or constants, user-defined functions, and the main function with executable statements and a return statement (Computer Science S4, p. 184).
+
+Here is the general layout:
+#include directive;
+global variables/constants;
+user_defined_functions
+return_type main(){
+  executable statements
+  //comment
+  return something
+}
+(Computer Science S4, p. 184)
+
+Can you tell me what special function every C++ program must include?"
+q29,10,procedure,How do I declare a variable in C++?,True,True,10,1.0,192 193,,5.78,1,gemini,,"To declare a variable in C++, you must specify the type of data to be stored so that the computer reserves enough memory location for it (Unit 10, p. 192, 193). 
+
+The general syntax to declare a variable is:
+data_type variable_name; (Unit 10, p. 193).
+
+For example, writing int D reserves 4 bytes for an integer variable named D, and double mean_score reserves 8 bytes for a double precision variable (Unit 10, p. 193).
+
+Can you tell me how you would declare a variable named age of integer type?"
+q30,10,procedure,How do I print text on the screen in C++?,True,True,10,1.0,185 188,,7.61,1,gemini,,"To print text on the screen in C++, you use the cout object together with the stream insertion operator, which is written as << (Unit 10, p. 188). 
+
+Here is how it works step by step:
+- The word cout stands for console out and is used to fetch output from the computer memory and print it on the screen (Unit 10, p. 185).
+- The stream insertion operator (<<) is used with cout to insert the data that follows it on the right so it displays on the screen (Unit 10, p. 188).
+- For example, writing cout << ""Let's be one Nation""; causes that text to be printed on the screen (Unit 10, p. 188).
+
+Can you tell me what symbol or letters you would use with cout if you want to force the cursor to move to a new line?"
