@@ -4,6 +4,8 @@ Règles :
 - Hors programme (le RAG refuse) : AUCUN appel au modèle, réponse de refus dans la langue choisie.
 - Le tuteur est sans mémoire : le client renvoie l'historique et le niveau d'indice à chaque requête.
 - Les pages citées par le modèle sont vérifiées contre les passages réellement fournis.
+- Latence : la traduction vers l'anglais n'est faite que si la question ne ressemble pas déjà à de l'anglais
+  (sinon un appel de plus pour rien), et les traductions sont mises en cache.
 """
 import argparse, re, time
 from dataclasses import dataclass, field
@@ -13,6 +15,8 @@ from prompting import NOT_FOUND, build_messages, build_system_prompt, effective_
 PAGE_RX = re.compile(r"(?:\bpp?\.|\bpages?\b)\s*(\d{1,3}(?:\s*(?:-|–|—|to)\s*\d{1,3})*)", re.I)
 TRANSLATE_SYSTEM = ("Translate the user's message into English. Output only the translation. "
                     "If it is already English, repeat it unchanged. Never answer the message.")
+# Part des mots de la question que le corpus (anglais) connaît. Au-dessus : on considère la question comme anglaise.
+ENGLISH_RATIO = 0.8
 
 
 @dataclass
@@ -50,17 +54,35 @@ class Tutor:
         if retrieve_fn is None:
             from retrieval import retrieve_boosted as retrieve_fn  # import tardif : les tests n'ont pas besoin de rag.py
         self.retriever, self.provider, self.retrieve_fn, self.k, self.max_tokens = retriever, provider, retrieve_fn, k, max_tokens
+        self._translations = {}
 
     def _provider_name(self):
         return getattr(self.provider, "last_used", None) or self.provider.name
 
+    def _looks_english(self, query):
+        """Vrai si la question est déjà comprise par la recherche (corpus anglais) : pas besoin de la traduire."""
+        known_ratio = getattr(self.retriever, "known_ratio", None)
+        if known_ratio is None:
+            return False
+        try:
+            return known_ratio(query) >= ENGLISH_RATIO
+        except Exception:
+            return False
+
     def _to_english(self, query):
-        """La recherche (BM25) ne comprend que l'anglais : on traduit les questions en kinyarwanda."""
+        """La recherche (BM25) ne comprend que l'anglais : on traduit les questions en kinyarwanda.
+        Retourne (requête, nombre d'appels au modèle)."""
+        if self._looks_english(query):
+            return query, 0
+        if query in self._translations:
+            return self._translations[query], 0
         try:
             out = self.provider.generate(TRANSLATE_SYSTEM, [{"role": "user", "content": query}], max_tokens=120, temperature=0)
         except LLMError:
             return query, 0
-        return (sanitize_question(out, 300) or query), 1
+        english = sanitize_question(out, 300) or query
+        self._translations[query] = english
+        return english, 1
 
     def ask(self, question, language="en", hint_level=1, mode="learn", level="S4", history=None, units=None):
         t0, calls = time.time(), 0

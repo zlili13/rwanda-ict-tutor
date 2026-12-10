@@ -52,3 +52,8 @@ def test_prompt_limits_repeated_greetings_and_privacy_reminders():
 
 def test_level4_starts_with_direct_answer():
     assert "Start with the direct answer" in pr.HINT_RULES[4]
+
+
+def test_prompt_forbids_latex_for_the_mobile_display():
+    s = pr.build_system_prompt("en", 1, passages=P)
+    assert "no LaTeX" in s and "no dollar signs" in s
