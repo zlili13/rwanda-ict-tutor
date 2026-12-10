@@ -24,7 +24,7 @@ Aucun des trois documents fournis n'était un vrai scan. Le scan synthétique es
 
 ## 2. Stack retenue
 
-Python, une recherche BM25 sans dépendance lourde, Gemini en modèle cloud, API FastAPI, site web responsive installable (PWA).
+Python, une recherche BM25 sans dépendance lourde, Gemini en modèle cloud, serveur Python (bibliothèque standard), site web responsive installable (PWA).
 **Écart par rapport au plan initial :** ChromaDB et les embeddings multilingues sont repoussés. Pour environ 2 300 passages, une recherche en Python pur suffit, et `torch` est lourd à installer sur un poste à 7,9 Go de RAM et une connexion lente.
 
 ## 3. Plan de travail sur 10 jours, avec l'état réel
@@ -35,12 +35,12 @@ Python, une recherche BM25 sans dépendance lourde, Gemini en modèle cloud, API
 | J2 | Extraction des documents avec métadonnées (unité, section, page imprimée et PDF) | Fait. 1 492 passages pour le S4, 806 pour le S2 |
 | J3 | Recherche ancrée, citation de page, refus hors programme | Fait. Limites mesurées (voir risques R5 et R13) |
 | J4 | Prompt pédagogique à indices (4 niveaux), mode évaluation, bilinguisme | Fait. Qualité du kinyarwanda à faire relire |
-| J5 | Application web, sélecteur de langue, connexion modèle | À faire |
+| J5 | Application web, sélecteur de langue, connexion modèle | Fait, en local |
 | J6 | Authentification par rôles, 30 questions, grille | 30 questions et grille faites. Rôles à faire |
 | J7 | Benchmark de 3 modèles, 25 invites adverses, garde-fous, nouveau test | Invites « avant » faites (21/25). Garde-fous et « après » à faire. 3 modèles à faire |
 | J8 | Mobile et hors ligne, test avec 3 utilisateurs, relecture par 2 enseignants | À faire |
-| J9 | Coûts et latence pour 10 000 élèves, déploiement, README | À faire |
-| J10 | Note de 2 pages, démo de 7 minutes | À faire |
+| J9 | Coûts et latence pour 10 000 élèves, déploiement, README | Coûts (estimation) et README faits. Déploiement non fait |
+| J10 | Note de 2 pages, démo de 7 minutes | Note et scénario faits |
 
 ## 4. Plan de réduction si 2 jours sont perdus
 

@@ -26,6 +26,15 @@ def test_tokenize_and_stem():
     assert rag.stem("gates") == "gate" and rag.stem("class") == "class"
 
 
+def test_programming_keywords_are_kept_in_context():
+    assert rag.tokenize("What is an if statement used for?") == ["if", "statement"]
+    assert rag.tokenize("What does an AND gate do?") == ["and", "gate"]
+    assert rag.tokenize("How does a for loop work?")[:2] == ["for", "loop"]
+    assert rag.tokenize("What is a do while loop?")[:2] == ["do", "while"]
+    assert "for" not in rag.tokenize("What is a loop used for?")
+    assert "or" not in rag.tokenize("Is it big or small?")
+
+
 def test_finds_right_chunk_with_citation():
     r = rag.Retriever(corpus(), known_df=1)
     res = rag.retrieve(r, "What is a truth table?", level="S4", min_score=0)
