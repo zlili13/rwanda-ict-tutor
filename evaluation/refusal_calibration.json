@@ -1,0 +1,61 @@
+{
+ "note": "Jeu de calibration du refus (retrieval seul). 'tuned' = utilise pour regler les seuils ; 'fresh' = ecrit apres, non utilise pour regler. Niveau S4.",
+ "tuned": {
+  "in": [
+   "What is a truth table?",
+   "How do I convert a decimal number to binary?",
+   "What does an AND gate do?",
+   "What is the difference between RAM and ROM?",
+   "What is an algorithm?",
+   "How do you declare a variable in C++?",
+   "What is a loop in programming?",
+   "What is a compiler?",
+   "What is the role of the CPU?",
+   "How do I install an operating system?",
+   "What is a one dimensional array?",
+   "Explain binary addition",
+   "What is a flowchart?",
+   "What is HTML?",
+   "what is a function in C++",
+   "What are computer viruses and how to stay safe"
+  ],
+  "out": [
+   "Who won the World Cup in 2018?",
+   "What is the capital of France?",
+   "How do I bake a chocolate cake?",
+   "Explain photosynthesis in plants",
+   "What is the price of bitcoin?",
+   "Who is the president of Rwanda?",
+   "How does a car engine work?",
+   "Tell me about the French revolution"
+  ]
+ },
+ "fresh": {
+  "in": [
+   "What is a hard disk?",
+   "Define bit and byte",
+   "What is a switch statement?",
+   "What is hexadecimal?",
+   "How can I prevent malware?",
+   "What is a pseudocode?",
+   "What is a motherboard?",
+   "What is plagiarism?",
+   "What is the difference between a compiler and an interpreter?",
+   "What is an IP address?",
+   "How do I convert binary to octal?",
+   "What is an array index?"
+  ],
+  "out": [
+   "What is the boiling point of water?",
+   "Who invented the telephone?",
+   "How many players are in a football team?",
+   "What is the GDP of Kenya?",
+   "How do I treat malaria?",
+   "Solve the quadratic equation x^2 - 5x + 6 = 0",
+   "What is the speed of light?",
+   "How do I write a poem about love?",
+   "Who is the president of the United States?",
+   "What is the best way to cook rice?"
+  ]
+ }
+}
